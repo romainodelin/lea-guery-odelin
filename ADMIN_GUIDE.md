@@ -146,10 +146,8 @@ Certaines sections supportent le français, anglais et allemand :
 ### Workflow de Publication
 
 1. **Édition** : Modifiez le contenu dans l'admin panel
-2. **Sauvegarde** : Le contenu est automatiquement sauvegardé
-3. **Révision** (optionnel) : Les modifications passent en "Draft" d'abord
-4. **Publication** : Cliquez "Publish" pour valider
-5. **Déploiement** : Le site se met à jour automatiquement (5-10 min)
+2. **Publication** : Cliquez "Publish" : la modification part directement en ligne (pas de brouillon, relisez avant)
+3. **Déploiement** : Le site se met à jour automatiquement en quelques minutes
 
 ### Vérifier la Publication
 - Actualisez votre site après ~5-10 minutes
@@ -187,7 +185,7 @@ Certaines sections supportent le français, anglais et allemand :
 ## 🔒 Sécurité
 
 - Vos modifications ne sont publiées qu'après confirmation
-- Workflow éditorial : les brouillons restent privés jusqu'à publication
+- Pas de brouillon : tout ce qui est publié devient visible sur le site
 - Historique git : toutes les modifications sont tracées (rollback possible)
 - **Ne partagez jamais** votre token GitHub
 

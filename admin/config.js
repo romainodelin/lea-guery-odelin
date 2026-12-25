@@ -19,7 +19,7 @@ const config = {
   // preview/picker needs the real image to be reachable under this folder.
   media_folder: 'DB',
   public_folder: '/DB',
-  publish_mode: 'editorial_workflow',
+  publish_mode: 'simple',
   i18n: {
     structure: 'multiple_folders',
     locales: ['fr', 'en', 'de'],
