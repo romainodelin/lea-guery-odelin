@@ -82,6 +82,11 @@
       "image": "/DB/Images/image9.jpg",
       "alt": "Photo 9",
       "id": "image9"
+    },
+    {
+      "image": "/DB/img_0600.jpeg",
+      "alt": "Partition",
+      "id": "map-image-db-img_0600-jpeg-alt-partition"
     }
   ],
   "hero": {
