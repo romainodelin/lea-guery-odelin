@@ -2058,6 +2058,19 @@
             }
         }
 
+            /* GALERIE : cases selon l'orientation de la photo */
+        #gallery { container-type: inline-size; }
+        .gallery-grid {
+            --cols: 3; --gap: 30px; gap: var(--gap);
+            grid-template-columns: repeat(var(--cols), 1fr);
+            grid-auto-rows: calc((min(100cqw, 1400px) - (var(--cols) - 1) * var(--gap)) / var(--cols) * .73);
+            grid-auto-flow: row dense;
+        }
+        .gallery-item { aspect-ratio: auto; }
+        .gallery-item.portrait { grid-row: span 2; }
+        .gallery-item img { object-position: center 20%; }
+        @media (max-width: 1024px) { .gallery-grid { --cols: 2; --gap: 20px; grid-template-columns: repeat(2, 1fr); } }
+        @media (max-width: 600px) { .gallery-grid { --cols: 1; grid-template-columns: 1fr; } }
     </style>
 </head>
 <body>
@@ -3041,5 +3054,12 @@
             }
         });
     </script>
+<script>
+document.querySelectorAll('.gallery-item img').forEach(img => {
+    const set = () => img.parentElement.classList.toggle('portrait', img.naturalHeight > img.naturalWidth);
+    img.loading = 'eager';
+    img.complete ? set() : img.addEventListener('load', set);
+});
+</script>
 </body>
 </html>
