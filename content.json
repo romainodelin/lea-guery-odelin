@@ -1,7 +1,7 @@
 {
   "settings": {
-    "site_title": "Léa Guéry-Odelin - Harpiste Professionnelle",
-    "site_description": "Harpiste professionnelle - Concerts, événements, mariages, formations",
+    "site_title": "Léa Guéry-Odelin – Harpiste à Vienne | Concerts et mariages",
+    "site_description": "Harpiste professionnelle à Vienne : concerts, orchestres, mariages, cérémonies et cours de harpe. Harfenistin in Wien, harpist in Vienna.",
     "contact_email": "bureau@lecresvb.fr",
     "logo_fr": "/DB/Logo_traductions/fr.webp",
     "logo_en": "/DB/Logo_traductions/en.png",
@@ -220,7 +220,8 @@
       "footer_experiences": "Expériences",
       "footer_contact_link": "Contact",
       "footer_contact_title": "Contact Direct",
-      "services_intro": "Solutions musicales professionnelles pour orchestres, institutions et événements de prestige"
+      "services_intro": "Solutions musicales professionnelles pour orchestres, institutions et événements de prestige",
+      "footer_pdf": "Télécharger le dossier (PDF)"
     },
     "en": {
       "nav_subtitle": "Harpist",
@@ -255,7 +256,8 @@
       "footer_experiences": "Experience",
       "footer_contact_link": "Contact",
       "footer_contact_title": "Direct Contact",
-      "services_intro": "Professional musical solutions for orchestras, institutions and prestigious events."
+      "services_intro": "Professional musical solutions for orchestras, institutions and prestigious events.",
+      "footer_pdf": "Download the press kit (PDF)"
     },
     "de": {
       "nav_subtitle": "Harfenistin",
@@ -290,7 +292,8 @@
       "footer_experiences": "Erfahrung",
       "footer_contact_link": "Kontakt",
       "footer_contact_title": "Direkter Kontakt",
-      "services_intro": "Professionelle musikalische Lösungen für Orchester, Institutionen und exklusive Veranstaltungen."
+      "services_intro": "Professionelle musikalische Lösungen für Orchester, Institutionen und exklusive Veranstaltungen.",
+      "footer_pdf": "Pressemappe herunterladen (PDF)"
     }
   },
   "skills": {
