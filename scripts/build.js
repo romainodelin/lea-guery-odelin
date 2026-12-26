@@ -14,7 +14,7 @@ const CONTENT_DIR = path.join(__dirname, '../content');
 const OUTPUT_FILE = path.join(__dirname, '../content.json');
 const LOCALES = ['fr', 'en', 'de'];
 
-const I18N_SINGLETONS = ['hero', 'about', 'contact'];
+const I18N_SINGLETONS = ['hero', 'about', 'contact', 'texts'];
 const I18N_LISTS = ['skills', 'videos', 'experiences', 'services', 'events', 'testimonials'];
 
 function readYamlFile(filePath) {

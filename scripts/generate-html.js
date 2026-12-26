@@ -38,6 +38,8 @@ function replaceBetween(source, marker, innerHtml) {
   return source.replace(re, `$1\n${innerHtml}\n$3`);
 }
 
+const T = key => escapeHtml(((content.texts || {}).fr || {})[key] || '');
+
 // HERO
 function renderHero(data) {
   if (!data) return '';
@@ -105,7 +107,7 @@ function renderExperiences(items) {
                 ${item.institution ? `<p class="exp-institution">${escapeHtml(item.institution)}</p>` : ''}
                 <p class="exp-period">${escapeHtml(item.period)}</p>
                 <p class="exp-description">${escapeHtml(item.description)}</p>
-                ${item.video_link ? `<p><a href="${escapeHtml(item.video_link)}" target="_blank">Voir la vidéo</a></p>` : ''}
+                ${item.video_link ? `<p><a href="${escapeHtml(item.video_link)}" target="_blank">${T('video_link')}</a></p>` : ''}
             </div>
         </div>`).join('\n')}
     </div>
@@ -118,14 +120,14 @@ function renderServices(items) {
     <h3>${escapeHtml(item.title)}</h3>
     <p class="service-audience">${escapeHtml(item.audience)}</p>
     <p class="service-description">${escapeHtml(item.description)}</p>
-    <a href="#contact" class="service-cta">Discuter de ce projet</a>
+    <a href="#contact" class="service-cta">${T('service_cta')}</a>
 </div>`).join('\n');
 }
 
 // EVENTS
 function renderEvents(items) {
   if (items.length === 0) {
-    return '<p style="text-align: center; grid-column: 1/-1; color: #999;">Aucun événement prévu pour le moment.</p>';
+    return `<p style="text-align: center; grid-column: 1/-1; color: #999;">${T('events_empty')}</p>`;
   }
   return items.map(item => `<div class="event-card">
     ${item.image ? `<div class="event-image"><img src="${escapeHtml(item.image)}" alt="${escapeHtml(item.title)}"></div>` : ''}
@@ -133,7 +135,7 @@ function renderEvents(items) {
         <span class="event-date">${escapeHtml(item.date)}</span>
         <h3 class="event-title">${escapeHtml(item.title)}</h3>
         <p class="event-description">${escapeHtml(item.description)}</p>
-        ${item.link ? `<a href="${escapeHtml(item.link)}" class="event-button">En savoir plus</a>` : ''}
+        ${item.link ? `<a href="${escapeHtml(item.link)}" class="event-button">${T('event_link')}</a>` : ''}
     </div>
 </div>`).join('\n');
 }
@@ -157,7 +159,6 @@ const SOCIAL_ICONS = {
   instagram: '<rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>',
   facebook: '<path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/>',
   youtube: '<path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33A2.78 2.78 0 0 0 3.4 19c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.25 29 29 0 0 0-.46-5.33z"/><polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02"/>',
-  instagram: '<rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/>',
   linkedin: '<path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/>',
 };
 
@@ -168,15 +169,15 @@ function renderContactInfo(data) {
 </a>`).join('\n');
 
   return `<div class="contact-info-item">
-    <span class="contact-label">Email</span>
+    <span class="contact-label">${T('contact_email_label')}</span>
     <a href="mailto:${escapeHtml(data.email)}" class="contact-value">${escapeHtml(data.email)}</a>
 </div>
 ${data.whatsapp ? `<div class="contact-info-item">
-    <span class="contact-label">Cliquer sur le numéro pour me contacter via WhatsApp</span>
+    <span class="contact-label">${T('contact_whatsapp_label')}</span>
     <a href="https://wa.me/${escapeHtml(data.whatsapp.replace(/\D/g, ''))}" class="contact-value" target="_blank">${escapeHtml(data.whatsapp)}</a>
 </div>` : ''}
 <div class="contact-info-item">
-    <span class="contact-label">Réseaux</span>
+    <span class="contact-label">${T('contact_social_label')}</span>
     <div class="social-links">
         ${socialLinks}
     </div>
@@ -194,6 +195,13 @@ html = replaceBetween(html, 'events', renderEvents(content.events.fr));
 html = replaceBetween(html, 'testimonials', renderTestimonials(content.testimonials.fr));
 html = replaceBetween(html, 'contact-header', renderContactHeader(content.contact.fr));
 html = replaceBetween(html, 'contact-info', renderContactInfo(content.contact.fr));
+
+// --- Pied de page + textes fixes ---
+const fr = content.contact.fr || {};
+const footerLinks = (fr.social_links || []).map(l => `<a href="${escapeHtml(l.url)}" target="_blank" rel="noopener" aria-label="${escapeHtml(l.platform)}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">${SOCIAL_ICONS[l.platform] || ''}</svg></a>`);
+if (fr.whatsapp) footerLinks.push(`<a href="https://wa.me/${escapeHtml(fr.whatsapp.replace(/\D/g, ''))}" target="_blank" rel="noopener" aria-label="WhatsApp"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-8.5 8.5 8.6 8.6 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8A8.5 8.5 0 0 1 12.5 3 8.38 8.38 0 0 1 21 11.5z"/></svg></a>`);
+html = replaceBetween(html, 'footer-social', footerLinks.join('\n'));
+html = html.replace(/(<(\w+)\b[^<>]*\sdata-t="(\w+)"[^<>]*>)([^<]*)(<\/\2>)/g, (m, open, tag, key, old, close) => open + (T(key) || old) + close);
 
 // --- Meta ---
 const metaHtml = `<title>${escapeHtml(content.settings.site_title)}</title>

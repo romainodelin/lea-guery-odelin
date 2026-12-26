@@ -6,9 +6,9 @@ description: |
 email: "leagueryodelin@gmail.com"
 whatsapp: "+33 7 81 95 66 61"
 social_links:
+  - platform: "instagram"
+    url: "https://www.instagram.com/lea_gueryodelin/"
   - platform: "facebook"
     url: "https://www.facebook.com/lea.odelin"
   - platform: "youtube"
     url: "https://www.youtube.com/@leaguery2067"
-  - platform: "instagram"
-    url: "https://www.instagram.com/lea_gueryodelin/"
