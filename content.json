@@ -93,14 +93,14 @@
     },
     "en": {
       "title": "Léa Guéry-Odelin",
-      "subtitle": "Harpiste Professionnelle – Vienne",
-      "description": "Concerts d'exception pour orchestres, institutions et cérémonies prestigieuses",
+      "subtitle": "Professional Harpist – Vienna",
+      "description": "Exceptional concerts for orchestras, institutions and prestigious ceremonies",
       "image": "/DB/victor-serban-0fl9EOrYgb8-unsplash.jpg"
     },
     "de": {
       "title": "Léa Guéry-Odelin",
       "subtitle": "Harfenistin – Wien",
-      "description": "Concerts d'exception pour orchestres, institutions et cérémonies prestigieuses",
+      "description": "Außergewöhnliche Konzerte für Orchester, Institutionen und festliche Zeremonien",
       "image": "/DB/victor-serban-0fl9EOrYgb8-unsplash.jpg"
     }
   },
@@ -132,16 +132,16 @@
       "whatsapp": "+33 7 81 95 66 61",
       "social_links": [
         {
+          "platform": "instagram",
+          "url": "https://www.instagram.com/lea_gueryodelin/"
+        },
+        {
           "platform": "facebook",
           "url": "https://www.facebook.com/lea.odelin"
         },
         {
           "platform": "youtube",
           "url": "https://www.youtube.com/@leaguery2067"
-        },
-        {
-          "platform": "instagram",
-          "url": "https://www.instagram.com/lea_gueryodelin/"
         }
       ]
     },
@@ -152,16 +152,16 @@
       "whatsapp": "+33 7 81 95 66 61",
       "social_links": [
         {
+          "platform": "instagram",
+          "url": "https://www.instagram.com/lea_gueryodelin/"
+        },
+        {
           "platform": "facebook",
           "url": "https://www.facebook.com/lea.odelin"
         },
         {
           "platform": "youtube",
           "url": "https://www.youtube.com/@leaguery2067"
-        },
-        {
-          "platform": "instagram",
-          "url": "https://www.instagram.com/lea_gueryodelin/"
         }
       ]
     },
@@ -172,18 +172,125 @@
       "whatsapp": "+33 7 81 95 66 61",
       "social_links": [
         {
+          "platform": "instagram",
+          "url": "https://www.instagram.com/lea_gueryodelin/"
+        },
+        {
           "platform": "facebook",
           "url": "https://www.facebook.com/lea.odelin"
         },
         {
           "platform": "youtube",
           "url": "https://www.youtube.com/@leaguery2067"
-        },
-        {
-          "platform": "instagram",
-          "url": "https://www.instagram.com/lea_gueryodelin/"
         }
       ]
+    }
+  },
+  "texts": {
+    "fr": {
+      "nav_subtitle": "Harpiste",
+      "menu_contact": "Contact",
+      "title_gallery": "Galerie",
+      "title_skills": "Formation et Diplômes",
+      "title_services": "Domaines d'Intervention",
+      "title_experiences": "Parcours Artistique",
+      "title_events": "Projets en cours",
+      "title_testimonials": "Reconnaissances & Références",
+      "title_videos": "Vidéos & Performances",
+      "videos_intro": "Découvrez mes performances en vidéo sur ma chaîne YouTube et mes réseaux sociaux. Suivez mes derniers concerts, créations et moments d'inspiration musicale.",
+      "video_link": "Voir la vidéo",
+      "service_cta": "Discuter de ce projet",
+      "events_empty": "Aucun événement prévu pour le moment.",
+      "event_link": "En savoir plus",
+      "contact_email_label": "Email",
+      "contact_whatsapp_label": "Cliquer sur le numéro pour me contacter via WhatsApp",
+      "contact_social_label": "Réseaux",
+      "form_name": "Nom",
+      "form_email": "Email",
+      "form_message": "Message",
+      "form_send": "Envoyer",
+      "form_sending": "Envoi en cours...",
+      "form_sent": "✓ Message envoyé !",
+      "form_error": "❌ Erreur, réessayez",
+      "footer_job": "Harpiste Professionnelle",
+      "footer_line1": "Diplômée du CRR de Tours & MDW Vienne",
+      "footer_line2": "Spécialiste en concerts et performances institutionnelles",
+      "footer_links": "Liens",
+      "footer_about": "À Propos",
+      "footer_experiences": "Expériences",
+      "footer_contact_link": "Contact",
+      "footer_contact_title": "Contact Direct",
+      "services_intro": "Solutions musicales professionnelles pour orchestres, institutions et événements de prestige"
+    },
+    "en": {
+      "nav_subtitle": "Harpist",
+      "menu_contact": "Contact",
+      "title_gallery": "Gallery",
+      "title_skills": "Training and Diplomas",
+      "title_services": "Areas of Intervention",
+      "title_experiences": "Artistic Journey",
+      "title_events": "Current Projects",
+      "title_testimonials": "Recognition & References",
+      "title_videos": "Videos & Performances",
+      "videos_intro": "Watch my performances on my YouTube channel and social media. Follow my latest concerts, creations and moments of musical inspiration.",
+      "video_link": "Watch the video",
+      "service_cta": "Discuss this project",
+      "events_empty": "No events planned at the moment.",
+      "event_link": "Learn more",
+      "contact_email_label": "Email",
+      "contact_whatsapp_label": "Click the number to contact me on WhatsApp",
+      "contact_social_label": "Social media",
+      "form_name": "Name",
+      "form_email": "Email",
+      "form_message": "Message",
+      "form_send": "Send",
+      "form_sending": "Sending...",
+      "form_sent": "✓ Message sent!",
+      "form_error": "❌ Error, please try again",
+      "footer_job": "Professional Harpist",
+      "footer_line1": "Graduate of CRR Tours & MDW Vienna",
+      "footer_line2": "Specialist in concerts and institutional performances",
+      "footer_links": "Links",
+      "footer_about": "About",
+      "footer_experiences": "Experience",
+      "footer_contact_link": "Contact",
+      "footer_contact_title": "Direct Contact",
+      "services_intro": "Professional musical solutions for orchestras, institutions and prestigious events."
+    },
+    "de": {
+      "nav_subtitle": "Harfenistin",
+      "menu_contact": "Kontakt",
+      "title_gallery": "Galerie",
+      "title_skills": "Ausbildung und Diplome",
+      "title_services": "Tätigkeitsbereiche",
+      "title_experiences": "Künstlerische Laufbahn",
+      "title_events": "Aktuelle Projekte",
+      "title_testimonials": "Anerkennungen & Referenzen",
+      "title_videos": "Videos & Auftritte",
+      "videos_intro": "Entdecken Sie meine Auftritte auf meinem YouTube-Kanal und in den sozialen Netzwerken. Verfolgen Sie meine neuesten Konzerte, Kreationen und musikalischen Inspirationen.",
+      "video_link": "Video ansehen",
+      "service_cta": "Projekt besprechen",
+      "events_empty": "Derzeit sind keine Veranstaltungen geplant.",
+      "event_link": "Mehr erfahren",
+      "contact_email_label": "E-Mail",
+      "contact_whatsapp_label": "Klicken Sie auf die Nummer, um mich über WhatsApp zu kontaktieren",
+      "contact_social_label": "Soziale Netzwerke",
+      "form_name": "Name",
+      "form_email": "E-Mail",
+      "form_message": "Nachricht",
+      "form_send": "Senden",
+      "form_sending": "Wird gesendet...",
+      "form_sent": "✓ Nachricht gesendet!",
+      "form_error": "❌ Fehler, bitte erneut versuchen",
+      "footer_job": "Professionelle Harfenistin",
+      "footer_line1": "Absolventin des CRR Tours & der MDW Wien",
+      "footer_line2": "Spezialistin für Konzerte und institutionelle Auftritte",
+      "footer_links": "Links",
+      "footer_about": "Über mich",
+      "footer_experiences": "Erfahrung",
+      "footer_contact_link": "Kontakt",
+      "footer_contact_title": "Direkter Kontakt",
+      "services_intro": "Professionelle musikalische Lösungen für Orchester, Institutionen und exklusive Veranstaltungen."
     }
   },
   "skills": {
@@ -209,17 +316,17 @@
       {
         "title": "Advanced Diploma in Progress",
         "institution": "MDW – University of Music and Performing Arts Vienna",
-        "period": "Depuis 2022",
-        "description": "Bachelor – cursus concertiste (harpe)",
-        "highlight_note": "Référence internationale majeure, niveau universitaire, spécialisation concertiste",
+        "period": "Since 2022",
+        "description": "Bachelor – concert performer programme (harp)",
+        "highlight_note": "Major international reference, university level, concert performer specialisation",
         "id": "bachelor-mdw"
       },
       {
         "title": "National Specialized Diploma",
         "institution": "CRR Tours – Diploma of Musical Studies (DEM)",
-        "period": "Formation 2020–2022",
-        "description": "Obtenu en 2022",
-        "highlight_note": "Diplôme français de référence pré-supérieur, valide le niveau professionnel d'entrée",
+        "period": "Training 2020–2022",
+        "description": "Obtained in 2022",
+        "highlight_note": "Leading French pre-university diploma, certifying entry-level professional standard",
         "id": "dem-tours"
       }
     ],
@@ -227,17 +334,17 @@
       {
         "title": "Fortgeschrittenes Diplom im Gange",
         "institution": "MDW – Universität für Musik und darstellende Kunst Wien",
-        "period": "Depuis 2022",
-        "description": "Bachelor – cursus concertiste (harpe)",
-        "highlight_note": "Référence internationale majeure, niveau universitaire, spécialisation concertiste",
+        "period": "Seit 2022",
+        "description": "Bachelor – Konzertfach Harfe",
+        "highlight_note": "Bedeutende internationale Referenz, Universitätsniveau, Spezialisierung Konzertfach",
         "id": "bachelor-mdw"
       },
       {
         "title": "Nationales Fachdiplom",
         "institution": "CRR Tours – Diplom für Musikstudien (DEM)",
-        "period": "Formation 2020–2022",
-        "description": "Obtenu en 2022",
-        "highlight_note": "Diplôme français de référence pré-supérieur, valide le niveau professionnel d'entrée",
+        "period": "Ausbildung 2020–2022",
+        "description": "Abschluss 2022",
+        "highlight_note": "Anerkanntes französisches Vorstudiendiplom, bestätigt das professionelle Einstiegsniveau",
         "id": "dem-tours"
       }
     ]
@@ -908,41 +1015,41 @@
     ],
     "en": [
       {
-        "title": "Collaboration Orchestrale & Institutionnelle",
-        "audience": "Orchestres • Conservatoires • Ambassades",
-        "description": "Mise à disposition d'une expertise technique et artistique pour vos formations symphoniques et ensembles de chambre. Maîtrise du répertoire classique et contemporain sous la direction de chefs internationaux.",
+        "title": "Orchestral & Institutional Collaboration",
+        "audience": "Orchestras • Conservatoires • Embassies",
+        "description": "Technical and artistic expertise for your symphony orchestras and chamber ensembles. Command of the classical and contemporary repertoire under the direction of international conductors.",
         "id": "collaboration-orchestrale"
       },
       {
-        "title": "Événementiel de Prestige & Cérémonies",
-        "audience": "Mariages de luxe • Mairies • Réceptions privées",
-        "description": "Création d'une atmosphère sonore sur mesure pour vos moments d'exception. Un répertoire élégant, allant des chefs-d'œuvre classiques aux arrangements modernes, adapté au prestige de votre événement.",
+        "title": "Prestige Events & Ceremonies",
+        "audience": "Luxury weddings • Town halls • Private receptions",
+        "description": "A tailor-made musical atmosphere for your special moments. An elegant repertoire, from classical masterpieces to modern arrangements, suited to the prestige of your event.",
         "id": "evenementiel-prestige"
       },
       {
-        "title": "Transmission & Projets de Création",
-        "audience": "Écoles • Artistes • Institutions culturelles",
-        "description": "Accompagnement pédagogique en conservatoire et collaborations artistiques transversales. De l'enseignement de la harpe à la conception de projets musicaux innovants.",
+        "title": "Teaching & Creative Projects",
+        "audience": "Schools • Artists • Cultural institutions",
+        "description": "Teaching support in conservatoires and cross-disciplinary artistic collaborations. From harp lessons to the design of innovative musical projects.",
         "id": "transmission-creation"
       }
     ],
     "de": [
       {
-        "title": "Collaboration Orchestrale & Institutionnelle",
-        "audience": "Orchestres • Conservatoires • Ambassades",
-        "description": "Mise à disposition d'une expertise technique et artistique pour vos formations symphoniques et ensembles de chambre. Maîtrise du répertoire classique et contemporain sous la direction de chefs internationaux.",
+        "title": "Orchestrale & institutionelle Zusammenarbeit",
+        "audience": "Orchester • Konservatorien • Botschaften",
+        "description": "Technische und künstlerische Expertise für Ihre Sinfonieorchester und Kammerensembles. Sicheres klassisches und zeitgenössisches Repertoire unter der Leitung internationaler Dirigenten.",
         "id": "collaboration-orchestrale"
       },
       {
-        "title": "Événementiel de Prestige & Cérémonies",
-        "audience": "Mariages de luxe • Mairies • Réceptions privées",
-        "description": "Création d'une atmosphère sonore sur mesure pour vos moments d'exception. Un répertoire élégant, allant des chefs-d'œuvre classiques aux arrangements modernes, adapté au prestige de votre événement.",
+        "title": "Exklusive Veranstaltungen & Zeremonien",
+        "audience": "Luxushochzeiten • Rathäuser • Private Empfänge",
+        "description": "Eine maßgeschneiderte Klangatmosphäre für Ihre besonderen Momente. Ein elegantes Repertoire von klassischen Meisterwerken bis zu modernen Arrangements, passend zum Rahmen Ihrer Veranstaltung.",
         "id": "evenementiel-prestige"
       },
       {
-        "title": "Transmission & Projets de Création",
-        "audience": "Écoles • Artistes • Institutions culturelles",
-        "description": "Accompagnement pédagogique en conservatoire et collaborations artistiques transversales. De l'enseignement de la harpe à la conception de projets musicaux innovants.",
+        "title": "Vermittlung & Kreativprojekte",
+        "audience": "Schulen • Künstler • Kulturinstitutionen",
+        "description": "Pädagogische Begleitung an Konservatorien und spartenübergreifende künstlerische Kooperationen. Vom Harfenunterricht bis zur Konzeption innovativer Musikprojekte.",
         "id": "transmission-creation"
       }
     ]
@@ -1025,34 +1132,34 @@
     "en": [
       {
         "author": "Conservatoire Régional de Tours",
-        "text": "Un talent remarquable associé à une rigueur professionnelle et une disponibilité sans égale.",
+        "text": "A remarkable talent combined with professional rigour and unmatched availability.",
         "id": "crr-tours"
       },
       {
         "author": "Live Music Now Austria",
-        "text": "Léa apporte une dimension artistique exceptionnelle à chaque collaboration. Fiabilité et excellence garanties.",
+        "text": "Léa brings an exceptional artistic dimension to every collaboration. Reliability and excellence guaranteed.",
         "id": "live-music-now"
       },
       {
         "author": "Orchestre Académique de Vienne",
-        "text": "Une présence musicale d'une grande sensibilité et d'une professionnalité irréprochable.",
+        "text": "A musical presence of great sensitivity and impeccable professionalism.",
         "id": "orchestre-vienne"
       }
     ],
     "de": [
       {
         "author": "Conservatoire Régional de Tours",
-        "text": "Un talent remarquable associé à une rigueur professionnelle et une disponibilité sans égale.",
+        "text": "Ein bemerkenswertes Talent, verbunden mit professioneller Sorgfalt und einzigartiger Einsatzbereitschaft.",
         "id": "crr-tours"
       },
       {
         "author": "Live Music Now Austria",
-        "text": "Léa apporte une dimension artistique exceptionnelle à chaque collaboration. Fiabilité et excellence garanties.",
+        "text": "Léa bringt in jede Zusammenarbeit eine außergewöhnliche künstlerische Dimension ein. Zuverlässigkeit und Exzellenz garantiert.",
         "id": "live-music-now"
       },
       {
         "author": "Orchestre Académique de Vienne",
-        "text": "Une présence musicale d'une grande sensibilité et d'une professionnalité irréprochable.",
+        "text": "Eine musikalische Präsenz von großer Sensibilität und tadelloser Professionalität.",
         "id": "orchestre-vienne"
       }
     ]
