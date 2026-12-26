@@ -2072,6 +2072,18 @@
         .gallery-item img { object-position: center 20%; }
         @media (max-width: 1024px) { .gallery-grid { --cols: 2; --gap: 20px; grid-template-columns: repeat(2, 1fr); } }
         @media (max-width: 600px) { .gallery-grid { --cols: 1; grid-template-columns: 1fr; } }
+            /* TABLETTES : menu, services, titre, references */
+        .testimonials-grid { grid-template-columns: repeat(auto-fit, minmax(min(350px, 100%), 1fr)); }
+        @media (min-width: 769px) and (max-width: 1360px) {
+            .navbar-menu { flex-wrap: wrap; height: auto; padding: 0 12px 6px; }
+            .navbar-menu li { height: 40px; }
+            .navbar-menu li a { padding: 8px clamp(7px, 0.9vw, 12px); font-size: 0.75rem; letter-spacing: 0.08em; }
+            .service-card h3 { font-size: 1.25rem; letter-spacing: 0.02em; }
+            .services-grid { grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 30px; padding: 0 20px; }
+            .service-card { padding: 40px 16px; min-width: 0; }
+            .hero-title { font-size: clamp(2.5rem, 5vw, 4.5rem); text-wrap: balance; }
+        }
+        @media (min-width: 769px) and (max-width: 900px) { .navbar-menu { max-width: 600px; margin: 0 auto; } .navbar-menu li a { padding: 8px 9px; } }
     </style>
 </head>
 <body>
