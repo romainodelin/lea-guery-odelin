@@ -1,0 +1,763 @@
+<!DOCTYPE html>
+
+<html lang="fr"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta name="robots" content="noindex, nofollow"/>
+<title>La grande aventure des cinq trésors</title>
+<style>
+:root{--bg:#f4f1eb;--paper:#fffdf9;--ink:#26251f;--muted:#77766e;--line:#e6dfd5}
+*{box-sizing:border-box} html{scroll-behavior:auto} body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}
+header{background:#25232c;color:white;padding:26px 18px}.wrap{max-width:980px;margin:auto}.eyebrow{font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:#cbb9f4;font-weight:800}h1{font-size:clamp(1.7rem,4vw,2.5rem);line-height:1.15;margin:7px 0}header p{color:#e0dce8;margin:0;max-width:750px}
+main{max-width:980px;margin:20px auto;padding:0 14px 50px}.intro{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:15px;margin-bottom:16px}.layout{display:block}.cards{display:grid;grid-template-columns:1fr;gap:12px}.card{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:15px 17px;break-inside:avoid}.card.sound{background:#fff8e9;border-color:#ead6aa}.card-top{display:flex;justify-content:space-between;gap:8px;align-items:center;color:var(--muted);font-size:.76rem;text-transform:uppercase;letter-spacing:.05em;font-weight:750}.duration{white-space:nowrap}.speaker{display:flex;gap:9px;align-items:center;font-size:1.02rem;font-weight:850;margin:9px 0 2px}.speaker i{width:12px;height:12px;border-radius:50%;display:inline-block}.direction{font-size:.9rem;color:var(--muted);margin:0 0 9px}.card p{font-family:Georgia,serif;font-size:1.12rem;line-height:1.7;margin:8px 0 2px;white-space:pre-wrap}.sound p{font-family:inherit;font-weight:650}.cast{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:12px}.cast div{display:flex;gap:7px;align-items:center;font-size:.88rem}.dot{width:10px;height:10px;border-radius:50%;display:inline-block;flex:none}
+@media(max-width:600px){body{font-size:15px}.card{padding:13px}.card p{font-size:1.05rem}}
+@media print{body{background:white}header{background:white;color:black;padding:8px 0}header p{color:#444}main{margin:0;padding:0}.intro{border:0;padding:8px 0}.card{border:1px solid #bbb;margin:0 0 8px;padding:9px 12px}.card p{font-size:11pt}}
+
+/* Console sonore */
+.sound-console{position:sticky;top:0;z-index:20;background:#282631;color:#fff;padding:12px 14px;box-shadow:0 5px 18px #0002}
+.sound-console-inner{max-width:1100px;margin:auto}
+.sound-console-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.sound-console strong{font-size:.98rem}
+.sound-console .hint{font-size:.78rem;color:#d7d2df}
+.sound-grid{display:flex;gap:7px;overflow-x:auto;padding:10px 0 3px;scrollbar-width:thin}
+.sound-btn,.stop-btn{border:1px solid #625d70;background:#3a3745;color:white;border-radius:11px;padding:9px 12px;font:600 .85rem system-ui;white-space:nowrap;cursor:pointer}
+.sound-btn:active,.sound-btn.active{background:#7555ad;border-color:#b9a1e8}
+.stop-btn{background:#9b3434;border-color:#c96b6b}
+.volume-row{display:flex;align-items:center;gap:9px;font-size:.8rem;color:#e4e0ea;margin-top:3px}
+.volume-row input{width:120px}
+.sound-card-button{display:inline-flex;align-items:center;gap:7px;border:0;border-radius:10px;background:#eee7fa;color:#4b2d7d;padding:9px 12px;font:700 .88rem system-ui;margin:5px 0 2px;cursor:pointer}
+.sound-card-button:active{background:#d9c8f4}
+.sound-note{font-size:.78rem;color:#777;margin-top:5px}
+@media(max-width:600px){.sound-console{padding:10px}.sound-console .hint{width:100%}.sound-btn{padding:9px 10px}}
+@media print{.sound-console,.sound-card-button{display:none!important}}
+
+.cue{display:none}
+</style></head><body>
+<header><div class="wrap"><div class="eyebrow">Conducteur de lecture · Lunii</div><h1>La grande aventure des cinq trésors de famille</h1><p>Le script complet, réplique par réplique : qui parle, quel ton adopter, à quel rythme lire et quels sons ajouter.</p></div></header>
+
+<div class="sound-console" role="region" aria-label="Console des bruitages">
+  <div class="sound-console-inner">
+    <div class="sound-console-head">
+      <strong>Console des bruitages</strong>
+      <span class="hint" id="soundStatus">Touchez un son pour le lancer pendant la narration.</span>
+      <button class="stop-btn" id="stopSound" type="button">■ Tout arrêter</button>
+    </div>
+    <div class="sound-grid">
+      <button class="sound-btn" data-sound="chartres">🔔 Chartres : cloches & oiseaux</button>
+      <button class="sound-btn" data-sound="paris">🚕 Paris : ambiance de ville</button>
+      <button class="sound-btn" data-sound="mountain">🏔️ Autriche : vent des montagnes</button>
+      <button class="sound-btn" data-sound="harp">🎼 Harpe magique</button>
+      <button class="sound-btn" data-sound="marseille">🌊 Marseille : mer & cigales</button>
+      <button class="sound-btn" data-sound="noirmoutier">🕊️ Noirmoutier : océan & mouettes</button>
+      <button class="sound-btn" data-sound="magic">✨ Poussière magique</button>
+      <button class="sound-btn" data-sound="treasure">🗝️ Découverte du trésor</button>
+      <button class="sound-btn" data-sound="ending">🌙 Final : harpe & vagues</button>
+    </div>
+    <div class="volume-row">
+      <label for="volume">Volume des bruitages</label>
+      <input id="volume" type="range" min="0" max="100" value="35">
+      <span id="volumeValue">35 %</span>
+      <span>· Les ambiances bouclent jusqu'à « Tout arrêter ».</span>
+    </div>
+  </div>
+</div>
+
+<main>
+<section class="intro"><b>Mode d’emploi</b><br/>Lisez le script dans l’ordre. Une deuxième personne lance les bruitages avec la console en haut de page. Les indications « SON » ne sont pas à prononcer.</section>
+
+
+
+<div class="layout">
+<section class="intro" style="margin-bottom:16px"><h2>Les voix</h2><div class="cast">
+<div><i class="dot" style="background:#64748b"></i><span><b>Narrateur</b> — posé, chaleureux</span></div><div><i class="dot" style="background:#d97706"></i><span><b>Stéphanie</b> — douce, malicieuse</span></div><div><i class="dot" style="background:#0d9488"></i><span><b>Pépé</b> — chaleureux, amusant</span></div><div><i class="dot" style="background:#e879a8"></i><span><b>Mémé</b> — douce, joyeuse</span></div><div><i class="dot" style="background:#7c3aed"></i><span><b>Lea</b> — mélodieuse</span></div><div><i class="dot" style="background:#2563eb"></i><span><b>Clément</b> — curieux, enthousiaste</span></div><div><i class="dot" style="background:#16a34a"></i><span><b>Christine</b> — vive, déterminée</span></div><div><i class="dot" style="background:#0891b2"></i><span><b>Oiseau bleu</b> — aigu, rigolo</span></div><div><i class="dot" style="background:#c026d3"></i><span><b>Petite fée</b> — légère, mystérieuse</span></div></div></section><h2>Script intégral — à lire dans l’ordre</h2><section class="cards"><article class="card">
+<div class="card-top"><span class="chapter">Introduction</span><span class="duration">≈ 45 s</span></div>
+<div class="speaker"><i style="background:#64748b"></i>NARRATEUR</div>
+<div class="direction">Posé, chaleureux · rythme lent</div>
+<p>Il était une fois une famille extraordinaire. Une famille dont les membres vivaient dans des endroits très différents. À Chartres, près d'une magnifique cathédrale, vivait Stéphanie. À Marseille, sous le soleil du Sud, vivaient Pépé et Mémé. En Autriche, au milieu des montagnes, vivait Lea, une jeune femme qui jouait merveilleusement bien de la harpe. À Paris vivait Clément, un grand passionné de cailloux, de pierres anciennes et de civilisations grecques. Et enfin, sur la jolie île de Noirmoutier, tout près de l'océan, vivait Christine, une mamie qui aimait beaucoup la culture et qui organisait plein de belles activités pour les habitants de son île. Mais cette famille avait un petit problème : tout le monde habitait loin les uns des autres ! Heureusement, ils avaient quelque chose de très précieux : ils s'aimaient énormément. Et un jour, une aventure incroyable allait les réunir…</p>
+
+</article>
+<article class="card sound">
+<div class="card-top"><span class="chapter">Introduction</span><span class="duration">5–8 s</span></div>
+<div class="speaker"><i style="background:#b7791f"></i>SON</div>
+<div class="direction">Lancer l'ambiance</div>
+<div class="cue">♫ Musique douce et mystérieuse, quelques notes de magie.</div>
+<p>Musique douce et mystérieuse, quelques notes de magie.</p>
+
+<button class="sound-card-button" type="button" data-sound="treasure">▶ Lancer le son</button><div class="sound-note">Le son peut tourner en fond pendant que le narrateur lit.</div>
+</article>
+<article class="card sound">
+<div class="card-top"><span class="chapter">Chapitre 1 – Chartres</span><span class="duration">3–5 s</span></div>
+<div class="speaker"><i style="background:#b7791f"></i>SON</div>
+<div class="direction">Ambiance</div>
+<div class="cue">♫ Cloches d'église et chants d'oiseaux.</div>
+<p>Cloches d'église et chants d'oiseaux.</p>
+
+<button class="sound-card-button" type="button" data-sound="chartres">▶ Lancer cloches et oiseaux</button><div class="sound-note">Le son peut tourner en fond pendant que le narrateur lit.</div>
+</article>
+<article class="card">
+<div class="card-top"><span class="chapter">Chapitre 1 – Chartres</span><span class="duration">≈ 20 s</span></div>
+<div class="speaker"><i style="background:#64748b"></i>NARRATEUR</div>
+<div class="direction">Posé, légèrement mystérieux · rythme moyen</div>
+<p>Un beau matin, Stéphanie prenait tranquillement son petit-déjeuner lorsqu'elle entendit un bruit étrange. Toc ! Toc ! Toc ! Quelqu'un frappait à sa fenêtre. C'était un tout petit oiseau bleu qui tenait une enveloppe dorée dans son bec.</p>
+
+</article>
+<article class="card">
+<div class="card-top"><span class="chapter">Chapitre 1 – Chartres</span><span class="duration">≈ 4 s</span></div>
+<div class="speaker"><i style="background:#d97706"></i>STÉPHANIE</div>
+<div class="direction">Douce, curieuse · sourire dans la voix</div>
+<p>Oh ! Bonjour, petit oiseau ! Mais qu'est-ce que tu fais là ?</p>
+
+</article>
+<article class="card">
+<div class="card-top"><span class="chapter">Chapitre 1 – Chartres</span><span class="duration">≈ 8 s</span></div>
+<div class="speaker"><i style="background:#64748b"></i>NARRATEUR</div>
+<div class="direction">Rythme calme</div>
+<p>L'oiseau déposa l'enveloppe sur la table. Stéphanie l'ouvrit et découvrit un message mystérieux.</p>
+
+</article>
+<article class="card">
+<div class="card-top"><span class="chapter">Chapitre 1 – Chartres</span><span class="duration">≈ 12 s</span></div>
+<div class="speaker"><i style="background:#d97706"></i>STÉPHANIE</div>
+<div class="direction">Lecture solennelle, comme une lettre secrète · lent</div>
+<p>Chère famille, le grand trésor des souvenirs est en danger ! Pour le retrouver, vous devrez réunir cinq trésors magiques, cachés aux quatre coins du monde. Chacun possède un pouvoir extraordinaire. Mais attention : seule votre famille pourra réunir leur magie ! Rendez-vous à Noirmoutier lorsque les cinq trésors seront retrouvés. Signé : le gardien des souvenirs.</p>
+
+</article>
+<article class="card">
+<div class="card-top"><span class="chapter">Chapitre 1 – Chartres</span><span class="duration">≈ 3 s</span></div>
+<div class="speaker"><i style="background:#d97706"></i>STÉPHANIE</div>
+<div class="direction">Surprise et amusement</div>
+<p>Eh bien ! Voilà une drôle d'histoire ! Il faut prévenir toute la famille !</p>
+
+</article>
+<article class="card">
+<div class="card-top"><span class="chapter">Chapitre 1 – Chartres</span><span class="duration">≈ 12 s</span></div>
+<div class="speaker"><i style="background:#64748b"></i>NARRATEUR</div>
+<div class="direction">Rythme moyen</div>
+<p>Stéphanie prit son téléphone et appela tout le monde. Mais avant de partir à l'aventure, elle décida de se promener près de sa chère cathédrale de Chartres. Et là, surprise ! Au pied d'une vieille pierre, quelque chose brillait. C'était une magnifique petite étoile dorée.</p>
+
+</article>
+<article class="card">
+<div class="card-top"><span class="chapter">Chapitre 1 – Chartres</span><span class="duration">≈ 3 s</span></div>
+<div class="speaker"><i style="background:#d97706"></i>STÉPHANIE</div>
+<div class="direction">Émerveillée</div>
+<p>Oh ! Mais c'est merveilleux ! J'ai trouvé le premier trésor !</p>
+
+</article>
+<article class="card">
+<div class="card-top"><span class="chapter">Chapitre 1 – Chartres</span><span class="duration">≈ 8 s</span></div>
+<div class="speaker"><i style="background:#64748b"></i>NARRATEUR</div>
+<div class="direction">Chaleureux, conclure la scène</div>
+<p>C'était l'étoile des souvenirs. Elle avait le pouvoir de rappeler les plus beaux moments passés en famille. Stéphanie la glissa précieusement dans son sac. La grande aventure venait de commencer !</p>
+
+</article>
+<article class="card sound">
+<div class="card-top"><span class="chapter">Chapitre 2 – Paris</span><span class="duration">3–5 s</span></div>
+<div class="speaker"><i style="background:#b7791f"></i>SON</div>
+<div class="direction">Transition</div>
+<div class="cue">♫ Ambiance de ville, quelques voitures et pigeons.</div>
+<p>Ambiance de ville, quelques voitures et pigeons.</p>
+
+<button class="sound-card-button" type="button" data-sound="paris">▶ Lancer l'ambiance de ville</button><div class="sound-note">Le son peut tourner en fond pendant que le narrateur lit.</div>
+</article>
+<article class="card">
+<div class="card-top"><span class="chapter">Chapitre 2 – Paris</span><span class="duration">≈ 12 s</span></div>
+<div class="speaker"><i style="background:#64748b"></i>NARRATEUR</div>
+<div class="direction">Rythme vivant</div>
+<p>À Paris, Clément était tranquillement installé chez lui. Il observait sa collection de pierres et de cailloux. Il en avait de toutes les couleurs : des pierres brillantes, des pierres rugueuses, des pierres toutes petites et d'autres beaucoup plus grosses. Il adorait imaginer leur histoire.</p>
+
+</article>
+<article class="card">
+<div class="card-top"><span class="chapter">Chapitre 2 – Paris</span><span class="duration">≈ 5 s</span></div>
+<div class="speaker"><i style="background:#64748b"></i>NARRATEUR</div>
+<div class="direction">Enchaîner, ton complice</div>
+<p>Lorsque Stéphanie l'appela pour lui raconter l'aventure, Clément fut immédiatement passionné.</p>
+
+</article>
+<article class="card">
+<div class="card-top"><span class="chapter">Chapitre 2 – Paris</span><span class="duration">≈ 4 s</span></div>
+<div class="speaker"><i style="background:#2563eb"></i>CLÉMENT</div>
+<div class="direction">Très enthousiaste, débit rapide</div>
+<p>Une chasse au trésor ? Avec des objets magiques ? Mais c'est incroyable ! Je vais trouver le trésor avant tout le monde !</p>
+
+</article>
+<article class="card">
+<div class="card-top"><span class="chapter">Chapitre 2 – Paris</span><span class="duration">≈ 8 s</span></div>
+<div class="speaker"><i style="background:#64748b"></i>NARRATEUR</div>
+<div class="direction">Créer un petit suspense</div>
+<p>À cet instant, un petit caillou posé sur son bureau se mit à trembler. Puis il se mit à briller d'une lumière verte. Clément le prit dans sa main. Une inscription apparut dessus.</p>
+
+</article>
+<article class="card">
+<div class="card-top"><span class="chapter">Chapitre 2 – Paris</span><span class="duration">≈ 4 s</span></div>
+<div class="speaker"><i style="background:#2563eb"></i>CLÉMENT</div>
+<div class="direction">Lit lentement, intrigué</div>
+<p>Celui qui connaît les pierres peut entendre les histoires du passé…</p>
+
+</article>
+<article class="card">
+<div class="card-top"><span class="chapter">Chapitre 2 – Paris</span><span class="duration">≈ 4 s</span></div>
+<div class="speaker"><i style="background:#64748b"></i>NARRATEUR</div>
+<div class="direction">Voix basse, mystérieuse</div>
+<p>Clément approcha son oreille de la pierre. Et soudain, il entendit une petite voix !</p>
+
+</article>
+<article class="card">
+<div class="card-top"><span class="chapter">Chapitre 2 – Paris</span><span class="duration">≈ 4 s</span></div>
+<div class="speaker"><i style="background:#a16207"></i>VOIX MYSTÉRIEUSE</div>
+<div class="direction">Écho léger, très mystérieux</div>
+<p>Cherche le temple des anciens Grecs. Là où les pierres racontent les histoires des civilisations disparues, tu trouveras ton trésor.</p>
+
+</article>
+<article class="card">
+<div class="card-top"><span class="chapter">Chapitre 2 – Paris</span><span class="duration">≈ 5 s</span></div>
+<div class="speaker"><i style="background:#2563eb"></i>CLÉMENT</div>
+<div class="direction">Comprend soudain, enthousiaste</div>
+<p>Les anciens Grecs ? Mais bien sûr ! La Grèce antique ! Les temples, les colonnes, les vieilles pierres ! Je connais tout ça !</p>
+
+</article>
+<article class="card">
+<div class="card-top"><span class="chapter">Chapitre 2 – Paris</span><span class="duration">≈ 8 s</span></div>
+<div class="speaker"><i style="background:#64748b"></i>NARRATEUR</div>
+<div class="direction">Rythme moyen</div>
+<p>Clément observa attentivement sa pierre. Il remarqua une toute petite gravure représentant un temple grec. Il venait de trouver le deuxième trésor : la pierre de la connaissance. Grâce à elle, il pouvait comprendre les secrets des pierres anciennes.</p>
+
+</article>
+<article class="card">
+<div class="card-top"><span class="chapter">Chapitre 2 – Paris</span><span class="duration">≈ 3 s</span></div>
+<div class="speaker"><i style="background:#2563eb"></i>CLÉMENT</div>
+<div class="direction">Fier et amusé</div>
+<p>Ça alors ! Je savais bien que mes cailloux serviraient un jour à quelque chose !</p>
+
+</article>
+<article class="card sound">
+<div class="card-top"><span class="chapter">Chapitre 3 – Autriche</span><span class="duration">5–8 s</span></div>
+<div class="speaker"><i style="background:#b7791f"></i>SON</div>
+<div class="direction">Transition douce</div>
+<div class="cue">♫ Vent doux dans les montagnes, puis quelques notes de harpe.</div>
+<p>Vent doux dans les montagnes, puis quelques notes de harpe.</p>
+
+<button class="sound-card-button" type="button" data-sound="mountain">▶ Lancer le vent des montagnes</button><div class="sound-note">Le son peut tourner en fond pendant que le narrateur lit.</div>
+</article>
+<article class="card">
+<div class="card-top"><span class="chapter">Chapitre 3 – Autriche</span><span class="duration">≈ 12 s</span></div>
+<div class="speaker"><i style="background:#64748b"></i>NARRATEUR</div>
+<div class="direction">Doux, contemplatif · lent</div>
+<p>Pendant ce temps, en Autriche, Lea préparait sa harpe. Dehors, les montagnes étaient couvertes de neige. Les sapins portaient de gros bonnets blancs et les petits oiseaux se blottissaient dans leurs nids. Lea commença à jouer une jolie mélodie.</p>
+
+</article>
+<article class="card">
+<div class="card-top"><span class="chapter">Chapitre 3 – Autriche</span><span class="duration">≈ 6 s</span></div>
+<div class="speaker"><i style="background:#64748b"></i>NARRATEUR</div>
+<div class="direction">Monter légèrement le suspense</div>
+<p>Mais soudain, une corde de sa harpe se mit à briller. Puis une deuxième. Et enfin, toutes les cordes se mirent à jouer toutes seules ! Une petite fée apparut au-dessus de son instrument.</p>
+
+</article>
+<article class="card">
+<div class="card-top"><span class="chapter">Chapitre 3 – Autriche</span><span class="duration">≈ 3 s</span></div>
+<div class="speaker"><i style="background:#c026d3"></i>LA PETITE FÉE</div>
+<div class="direction">Légère, aérienne, mystérieuse</div>
+<p>Bonjour, Lea ! Je suis la gardienne des mélodies. Nous avons besoin de toi pour une grande aventure !</p>
+
+</article>
+<article class="card">
+<div class="card-top"><span class="chapter">Chapitre 3 – Autriche</span><span class="duration">≈ 3 s</span></div>
+<div class="speaker"><i style="background:#7c3aed"></i>LEA</div>
+<div class="direction">Douce, étonnée</div>
+<p>Bonjour, petite fée ! Mais que se passe-t-il ?</p>
+
+</article>
+<article class="card">
+<div class="card-top"><span class="chapter">Chapitre 3 – Autriche</span><span class="duration">≈ 5 s</span></div>
+<div class="speaker"><i style="background:#c026d3"></i>LA PETITE FÉE</div>
+<div class="direction">Douce mais solennelle</div>
+<p>Un trésor est caché au sommet de cette montagne. Pour le retrouver, tu dois jouer une mélodie si belle qu'elle fera danser les flocons de neige !</p>
+
+</article>
+<article class="card">
+<div class="card-top"><span class="chapter">Chapitre 3 – Autriche</span><span class="duration">≈ 10 s</span></div>
+<div class="speaker"><i style="background:#64748b"></i>NARRATEUR</div>
+<div class="direction">Lent, laisser respirer</div>
+<p>Lea sourit. Elle posa délicatement ses doigts sur les cordes de sa harpe. Elle commença à jouer. Une musique douce, puis de plus en plus joyeuse, s'envola dans les montagnes. Les flocons se mirent à tournoyer. Les oiseaux se mirent à chanter. Et au pied d'un vieux sapin apparut une petite boîte en argent. Lea l'ouvrit. À l'intérieur se trouvait une magnifique clochette.</p>
+
+</article>
+<article class="card">
+<div class="card-top"><span class="chapter">Chapitre 3 – Autriche</span><span class="duration">≈ 5 s</span></div>
+<div class="speaker"><i style="background:#c026d3"></i>LA PETITE FÉE</div>
+<div class="direction">Félicitations, émerveillée</div>
+<p>Bravo, Lea ! Tu as trouvé la clochette de l'harmonie ! Ta musique possède un pouvoir extraordinaire : elle peut rassembler ceux qui sont loin les uns des autres.</p>
+
+</article>
+<article class="card">
+<div class="card-top"><span class="chapter">Chapitre 3 – Autriche</span><span class="duration">≈ 3 s</span></div>
+<div class="speaker"><i style="background:#7c3aed"></i>LEA</div>
+<div class="direction">Déterminée et souriante</div>
+<p>Alors je vais l'emporter à Noirmoutier pour retrouver toute ma famille !</p>
+
+</article>
+<article class="card">
+<div class="card-top"><span class="chapter">Chapitre 3 – Autriche</span><span class="duration">≈ 3 s</span></div>
+<div class="speaker"><i style="background:#64748b"></i>NARRATEUR</div>
+<div class="direction">Conclure doucement</div>
+<p>Et Lea rangea précieusement la clochette dans son sac.</p>
+
+</article>
+<article class="card sound">
+<div class="card-top"><span class="chapter">Chapitre 4 – Marseille</span><span class="duration">5–8 s</span></div>
+<div class="speaker"><i style="background:#b7791f"></i>SON</div>
+<div class="direction">Transition ensoleillée</div>
+<div class="cue">♫ Cigales, mouettes et vagues de la Méditerranée.</div>
+<p>Cigales, mouettes et vagues de la Méditerranée.</p>
+
+<button class="sound-card-button" type="button" data-sound="marseille">▶ Lancer mer et cigales</button><div class="sound-note">Le son peut tourner en fond pendant que le narrateur lit.</div>
+</article>
+<article class="card">
+<div class="card-top"><span class="chapter">Chapitre 4 – Marseille</span><span class="duration">≈ 10 s</span></div>
+<div class="speaker"><i style="background:#64748b"></i>NARRATEUR</div>
+<div class="direction">Chaleureux, rythme moyen</div>
+<p>À Marseille, Pépé et Mémé profitaient d'une magnifique journée ensoleillée. Ils se promenaient tranquillement près du Vieux-Port. Les bateaux se balançaient doucement sur l'eau et les mouettes poussaient de grands cris. Soudain, un drôle de poisson apparut devant eux. Il avait des écailles dorées et une toute petite couronne sur la tête !</p>
+
+</article>
+<article class="card">
+<div class="card-top"><span class="chapter">Chapitre 4 – Marseille</span><span class="duration">≈ 3 s</span></div>
+<div class="speaker"><i style="background:#0d9488"></i>PÉPÉ</div>
+<div class="direction">Surpris, amusé</div>
+<p>Oh ! Mémé ! Regarde-moi ça ! Un poisson avec une couronne !</p>
+
+</article>
+<article class="card">
+<div class="card-top"><span class="chapter">Chapitre 4 – Marseille</span><span class="duration">≈ 3 s</span></div>
+<div class="speaker"><i style="background:#e879a8"></i>MÉMÉ</div>
+<div class="direction">Étonnée et rieuse</div>
+<p>Mais oui ! Et en plus, il a l'air de vouloir nous parler !</p>
+
+</article>
+<article class="card">
+<div class="card-top"><span class="chapter">Chapitre 4 – Marseille</span><span class="duration">≈ 4 s</span></div>
+<div class="speaker"><i style="background:#0d9488"></i>LE POISSON DORÉ</div>
+<div class="direction">Voix claire, un peu théâtrale</div>
+<p>Bonjour, Pépé ! Bonjour, Mémé ! Je suis le gardien des profondeurs de la Méditerranée. J'ai besoin de votre aide !</p>
+
+</article>
+<article class="card">
+<div class="card-top"><span class="chapter">Chapitre 4 – Marseille</span><span class="duration">≈ 2 s</span></div>
+<div class="speaker"><i style="background:#0d9488"></i>PÉPÉ</div>
+<div class="direction">Bon vivant, curieux</div>
+<p>Ah ! Eh bien, raconte-nous ça !</p>
+
+</article>
+<article class="card">
+<div class="card-top"><span class="chapter">Chapitre 4 – Marseille</span><span class="duration">≈ 3 s</span></div>
+<div class="speaker"><i style="background:#0d9488"></i>LE POISSON DORÉ</div>
+<div class="direction">Urgent mais gentil</div>
+<p>Un coquillage magique a été emporté par les vagues. Il faut absolument le retrouver !</p>
+
+</article>
+<article class="card">
+<div class="card-top"><span class="chapter">Chapitre 4 – Marseille</span><span class="duration">≈ 8 s</span></div>
+<div class="speaker"><i style="background:#64748b"></i>NARRATEUR</div>
+<div class="direction">Rythme dynamique</div>
+<p>Pépé et Mémé partirent immédiatement à sa recherche. Ils longèrent le port, observèrent les bateaux et interrogèrent même quelques mouettes. Et soudain… Plouf ! Une petite vague vint déposer un coquillage nacré à leurs pieds.</p>
+
+</article>
+<article class="card">
+<div class="card-top"><span class="chapter">Chapitre 4 – Marseille</span><span class="duration">≈ 3 s</span></div>
+<div class="speaker"><i style="background:#e879a8"></i>MÉMÉ</div>
+<div class="direction">Ravie, appelle Pépé</div>
+<p>Pépé ! Regarde ! Je crois que nous avons trouvé !</p>
+
+</article>
+<article class="card">
+<div class="card-top"><span class="chapter">Chapitre 4 – Marseille</span><span class="duration">≈ 5 s</span></div>
+<div class="speaker"><i style="background:#64748b"></i>NARRATEUR</div>
+<div class="direction">Émerveillé, lent</div>
+<p>Mémé ramassa le coquillage. Il était magnifique. Lorsqu'elle l'approcha de son oreille, elle entendit le bruit des vagues, le chant des cigales et même des éclats de rire.</p>
+
+</article>
+<article class="card">
+<div class="card-top"><span class="chapter">Chapitre 4 – Marseille</span><span class="duration">≈ 4 s</span></div>
+<div class="speaker"><i style="background:#0d9488"></i>LE POISSON DORÉ</div>
+<div class="direction">Solennel et joyeux</div>
+<p>Bravo ! Vous avez retrouvé le coquillage du bonheur ! Il contient tous les rires et toutes les joies de votre famille !</p>
+
+</article>
+<article class="card">
+<div class="card-top"><span class="chapter">Chapitre 4 – Marseille</span><span class="duration">≈ 3 s</span></div>
+<div class="speaker"><i style="background:#0d9488"></i>PÉPÉ</div>
+<div class="direction">Amusé, satisfait</div>
+<p>Alors celui-là, on va en prendre bien soin !</p>
+
+</article>
+<article class="card">
+<div class="card-top"><span class="chapter">Chapitre 4 – Marseille</span><span class="duration">≈ 3 s</span></div>
+<div class="speaker"><i style="background:#e879a8"></i>MÉMÉ</div>
+<div class="direction">Enjouée</div>
+<p>Et maintenant, direction Noirmoutier ! Nous avons une famille à retrouver !</p>
+
+</article>
+<article class="card sound">
+<div class="card-top"><span class="chapter">Chapitre 5 – Noirmoutier</span><span class="duration">5–8 s</span></div>
+<div class="speaker"><i style="background:#b7791f"></i>SON</div>
+<div class="direction">Ambiance marine</div>
+<div class="cue">♫ Vagues de l'océan, vent marin et cris de mouettes.</div>
+<p>Vagues de l'océan, vent marin et cris de mouettes.</p>
+
+<button class="sound-card-button" type="button" data-sound="noirmoutier">▶ Lancer l'océan</button><div class="sound-note">Le son peut tourner en fond pendant que le narrateur lit.</div>
+</article>
+<article class="card">
+<div class="card-top"><span class="chapter">Chapitre 5 – Noirmoutier</span><span class="duration">≈ 10 s</span></div>
+<div class="speaker"><i style="background:#64748b"></i>NARRATEUR</div>
+<div class="direction">Chaleureux, posé</div>
+<p>Sur l'île de Noirmoutier, Christine préparait une grande fête pour les habitants. Elle aimait organiser des spectacles, des concerts, des expositions et toutes sortes d'événements culturels. Elle avait toujours plein d'idées pour faire découvrir de nouvelles choses aux habitants de son île.</p>
+
+</article>
+<article class="card">
+<div class="card-top"><span class="chapter">Chapitre 5 – Noirmoutier</span><span class="duration">≈ 6 s</span></div>
+<div class="speaker"><i style="background:#64748b"></i>NARRATEUR</div>
+<div class="direction">Intrigué, ralentir</div>
+<p>Mais ce matin-là, en arrivant près de la plage, elle découvrit un étrange message écrit dans le sable.</p>
+
+</article>
+<article class="card">
+<div class="card-top"><span class="chapter">Chapitre 5 – Noirmoutier</span><span class="duration">≈ 3 s</span></div>
+<div class="speaker"><i style="background:#16a34a"></i>CHRISTINE</div>
+<div class="direction">Intriguée, à voix haute</div>
+<p>Tiens donc ! Mais qui a écrit ça ?</p>
+
+</article>
+<article class="card">
+<div class="card-top"><span class="chapter">Chapitre 5 – Noirmoutier</span><span class="duration">≈ 5 s</span></div>
+<div class="speaker"><i style="background:#64748b"></i>NARRATEUR</div>
+<div class="direction">Rythme lent</div>
+<p>Le message disait : « Le dernier trésor se trouve là où la mer rencontre la terre. » Christine réfléchit. Elle connaissait très bien son île. Elle enfila ses chaussures et partit explorer la plage.</p>
+
+</article>
+<article class="card">
+<div class="card-top"><span class="chapter">Chapitre 5 – Noirmoutier</span><span class="duration">≈ 6 s</span></div>
+<div class="speaker"><i style="background:#64748b"></i>NARRATEUR</div>
+<div class="direction">Rythme de promenade</div>
+<p>Elle regarda les rochers, les coquillages et les petits crabes qui couraient sur le sable. Et soudain, elle aperçut une petite bouteille en verre. À l'intérieur se trouvait un parchemin. Elle l'ouvrit délicatement.</p>
+
+</article>
+<article class="card">
+<div class="card-top"><span class="chapter">Chapitre 5 – Noirmoutier</span><span class="duration">≈ 5 s</span></div>
+<div class="speaker"><i style="background:#16a34a"></i>CHRISTINE</div>
+<div class="direction">Lit avec attention, doucement</div>
+<p>Le dernier trésor ne se trouve pas dans un coffre. Il se trouve dans les histoires que l'on partage, les chansons que l'on chante et les moments que l'on passe ensemble.</p>
+
+</article>
+<article class="card">
+<div class="card-top"><span class="chapter">Chapitre 5 – Noirmoutier</span><span class="duration">≈ 5 s</span></div>
+<div class="speaker"><i style="background:#64748b"></i>NARRATEUR</div>
+<div class="direction">Sourire dans la voix</div>
+<p>Christine sourit. Elle venait de comprendre. Le cinquième trésor n'était pas un objet. C'était le pouvoir de la culture et du partage. Elle prit immédiatement son téléphone et appela toute la famille.</p>
+
+</article>
+<article class="card">
+<div class="card-top"><span class="chapter">Chapitre 5 – Noirmoutier</span><span class="duration">≈ 3 s</span></div>
+<div class="speaker"><i style="background:#16a34a"></i>CHRISTINE</div>
+<div class="direction">Énergique, comme un appel de rassemblement</div>
+<p>Tout le monde à Noirmoutier ! L'aventure nous attend !</p>
+
+</article>
+<article class="card sound">
+<div class="card-top"><span class="chapter">Chapitre 6 – Réunion</span><span class="duration">5–8 s</span></div>
+<div class="speaker"><i style="background:#b7791f"></i>SON</div>
+<div class="direction">Transition festive</div>
+<div class="cue">♫ Musique joyeuse et entraînante.</div>
+<p>Musique joyeuse et entraînante.</p>
+
+<button class="sound-card-button" type="button" data-sound="treasure">▶ Lancer le son</button><div class="sound-note">Le son peut tourner en fond pendant que le narrateur lit.</div>
+</article>
+<article class="card">
+<div class="card-top"><span class="chapter">Chapitre 6 – Réunion</span><span class="duration">≈ 12 s</span></div>
+<div class="speaker"><i style="background:#64748b"></i>NARRATEUR</div>
+<div class="direction">Enjoué, rythme moyen</div>
+<p>Quelques jours plus tard, quelque chose d'extraordinaire se produisit. Depuis Chartres, Marseille, Paris et l'Autriche, tout le monde avait pris la route pour rejoindre Christine à Noirmoutier. Pour la première fois depuis longtemps, toute la famille était réunie ! Stéphanie était arrivée de Chartres avec son étoile des souvenirs. Pépé et Mémé avaient apporté le coquillage du bonheur. Lea avait emporté sa harpe et sa clochette de l'harmonie. Clément avait soigneusement rangé sa pierre magique dans une petite boîte. Et Christine attendait tout le monde sur la plage.</p>
+
+</article>
+<article class="card">
+<div class="card-top"><span class="chapter">Chapitre 6 – Réunion</span><span class="duration">≈ 3 s</span></div>
+<div class="speaker"><i style="background:#16a34a"></i>CHRISTINE</div>
+<div class="direction">Très heureuse, accueillante</div>
+<p>Ah ! Vous voilà enfin ! Je suis tellement contente de vous retrouver !</p>
+
+</article>
+<article class="card">
+<div class="card-top"><span class="chapter">Chapitre 6 – Réunion</span><span class="duration">≈ 3 s</span></div>
+<div class="speaker"><i style="background:#d97706"></i>STÉPHANIE</div>
+<div class="direction">Enjouée</div>
+<p>Nous sommes tous là ! Maintenant, il ne reste plus qu'à découvrir ce mystérieux trésor !</p>
+
+</article>
+<article class="card">
+<div class="card-top"><span class="chapter">Chapitre 6 – Réunion</span><span class="duration">≈ 3 s</span></div>
+<div class="speaker"><i style="background:#2563eb"></i>CLÉMENT</div>
+<div class="direction">Confiant et enthousiaste</div>
+<p>J'ai étudié ma pierre. Je suis certain qu'elle va nous aider !</p>
+
+</article>
+<article class="card">
+<div class="card-top"><span class="chapter">Chapitre 6 – Réunion</span><span class="duration">≈ 3 s</span></div>
+<div class="speaker"><i style="background:#7c3aed"></i>LEA</div>
+<div class="direction">Douce et enthousiaste</div>
+<p>Et moi, j'ai apporté ma harpe. Je crois qu'elle a encore une mélodie à nous jouer !</p>
+
+</article>
+<article class="card">
+<div class="card-top"><span class="chapter">Chapitre 6 – Réunion</span><span class="duration">≈ 2 s</span></div>
+<div class="speaker"><i style="background:#0d9488"></i>PÉPÉ</div>
+<div class="direction">Impatient, amusant</div>
+<p>Bon, alors ! On commence quand ?</p>
+
+</article>
+<article class="card">
+<div class="card-top"><span class="chapter">Chapitre 6 – Réunion</span><span class="duration">≈ 3 s</span></div>
+<div class="speaker"><i style="background:#e879a8"></i>MÉMÉ</div>
+<div class="direction">Tendrement taquine</div>
+<p>Doucement, Pépé ! Il faut d'abord installer tous les trésors !</p>
+
+</article>
+<article class="card">
+<div class="card-top"><span class="chapter">Chapitre 6 – Réunion</span><span class="duration">≈ 8 s</span></div>
+<div class="speaker"><i style="background:#64748b"></i>NARRATEUR</div>
+<div class="direction">Lent, laisser imaginer la scène</div>
+<p>Les cinq trésors furent déposés au milieu d'un grand cercle tracé dans le sable. Mais rien ne se passait. Clément observa les objets.</p>
+
+</article>
+<article class="card">
+<div class="card-top"><span class="chapter">Chapitre 6 – Réunion</span><span class="duration">≈ 2 s</span></div>
+<div class="speaker"><i style="background:#2563eb"></i>CLÉMENT</div>
+<div class="direction">Intrigué, baisse un peu la voix</div>
+<p>Attendez ! Il manque quelque chose…</p>
+
+</article>
+<article class="card">
+<div class="card-top"><span class="chapter">Chapitre 6 – Réunion</span><span class="duration">≈ 3 s</span></div>
+<div class="speaker"><i style="background:#7c3aed"></i>LEA</div>
+<div class="direction">Comme une idée qui vient</div>
+<p>Et si nous essayions de jouer une mélodie ?</p>
+
+</article>
+<article class="card">
+<div class="card-top"><span class="chapter">Chapitre 6 – Réunion</span><span class="duration">≈ 10 s</span></div>
+<div class="speaker"><i style="background:#64748b"></i>NARRATEUR</div>
+<div class="direction">Rythme lent et précis</div>
+<p>Lea installa sa harpe et commença à jouer. Stéphanie posa son étoile au centre du cercle. Pépé et Mémé déposèrent le coquillage à côté. Clément plaça sa pierre magique juste devant. Et Christine prit doucement la main de chacun. Alors…</p>
+
+</article>
+<article class="card sound">
+<div class="card-top"><span class="chapter">Chapitre 6 – Réunion</span><span class="duration">5–8 s</span></div>
+<div class="speaker"><i style="background:#b7791f"></i>SON</div>
+<div class="direction">Effet magique crescendo</div>
+<div class="cue">♫ Une lumière immense jaillit du sable. Ajouter un tintement magique et une musique qui monte.</div>
+<p>Une lumière immense jaillit du sable. Ajouter un tintement magique et une musique qui monte.</p>
+
+<button class="sound-card-button" type="button" data-sound="magic">▶ Lancer l'effet magique</button><div class="sound-note">Le son peut tourner en fond pendant que le narrateur lit.</div>
+</article>
+<article class="card">
+<div class="card-top"><span class="chapter">Chapitre 6 – Réunion</span><span class="duration">≈ 9 s</span></div>
+<div class="speaker"><i style="background:#64748b"></i>NARRATEUR</div>
+<div class="direction">Émerveillé, lent</div>
+<p>Les cinq trésors se mirent à tourner doucement dans les airs. Une petite porte dorée apparut devant eux. Elle s'ouvrit dans un grand bruit de cloche. Derrière, il y avait une pièce magnifique, remplie de photos, de chansons, de souvenirs et de petits objets racontant toute l'histoire de leur famille.</p>
+
+</article>
+<article class="card">
+<div class="card-top"><span class="chapter">Chapitre 6 – Réunion</span><span class="duration">≈ 5 s</span></div>
+<div class="speaker"><i style="background:#64748b"></i>NARRATEUR</div>
+<div class="direction">Très doux, créer l'attente</div>
+<p>Au milieu de la pièce se trouvait un coffre. Stéphanie s'approcha et l'ouvrit délicatement. À l'intérieur, il n'y avait ni or, ni bijoux, ni pièces précieuses. Il y avait simplement un petit miroir.</p>
+
+</article>
+<article class="card">
+<div class="card-top"><span class="chapter">Chapitre 6 – Réunion</span><span class="duration">≈ 8 s</span></div>
+<div class="speaker"><i style="background:#64748b"></i>NARRATEUR</div>
+<div class="direction">Émerveillé, lent</div>
+<p>Clément se pencha pour regarder. Puis Lea. Puis Pépé et Mémé. Puis Stéphanie et Christine. Et ils découvrirent quelque chose d'extraordinaire. Dans le miroir, ils pouvaient tous se voir ensemble, même lorsqu'ils habitaient à des centaines de kilomètres les uns des autres.</p>
+
+</article>
+<article class="card">
+<div class="card-top"><span class="chapter">Chapitre 6 – Réunion</span><span class="duration">≈ 5 s</span></div>
+<div class="speaker"><i style="background:#a16207"></i>LE GARDIEN DES SOUVENIRS</div>
+<div class="direction">Voix profonde, douce, magique · très lent</div>
+<p>Voici le plus grand trésor du monde : une famille qui s'aime, qui partage ses histoires et qui reste unie, même quand la distance la sépare.</p>
+
+</article>
+<article class="card">
+<div class="card-top"><span class="chapter">Chapitre 6 – Réunion</span><span class="duration">≈ 12 s</span></div>
+<div class="speaker"><i style="background:#64748b"></i>NARRATEUR</div>
+<div class="direction">Chaleureux, sourire dans la voix</div>
+<p>Tout le monde se mit à sourire. Lea joua une dernière mélodie. Clément rangea sa pierre dans sa poche. Pépé raconta une anecdote amusante. Mémé se mit à rire. Stéphanie raconta un souvenir de la cathédrale de Chartres. Et Christine invita tout le monde à partager un grand goûter face à la mer.</p>
+
+</article>
+<article class="card">
+<div class="card-top"><span class="chapter">Chapitre 6 – Réunion</span><span class="duration">≈ 12 s</span></div>
+<div class="speaker"><i style="background:#64748b"></i>NARRATEUR</div>
+<div class="direction">Très doux, ralentir progressivement</div>
+<p>Ce soir-là, les étoiles brillaient particulièrement fort au-dessus de Noirmoutier. Et si l'on tendait bien l'oreille, on pouvait même entendre le bruit de la harpe d'Autriche mélangé au chant des cigales de Marseille et aux vagues de l'océan. Car désormais, toute la famille connaissait le secret des cinq trésors.</p>
+
+</article>
+<article class="card">
+<div class="card-top"><span class="chapter">Chapitre 6 – Réunion</span><span class="duration">≈ 6 s</span></div>
+<div class="speaker"><i style="background:#64748b"></i>NARRATEUR</div>
+<div class="direction">Lent, avec une petite pause au milieu</div>
+<p>La distance peut séparer les maisons, mais elle ne peut jamais séparer ceux qui s'aiment.</p>
+
+</article>
+<article class="card">
+<div class="card-top"><span class="chapter">Chapitre 6 – Réunion</span><span class="duration">≈ 12 s</span></div>
+<div class="speaker"><i style="background:#64748b"></i>NARRATEUR</div>
+<div class="direction">Conclusion douce, voix rassurante</div>
+<p>Et depuis ce jour, chaque fois que Lea jouait de la harpe, que Clément observait une pierre, que Stéphanie regardait sa cathédrale, que Pépé et Mémé se promenaient à Marseille ou que Christine marchait sur une plage de Noirmoutier, une petite lumière dorée apparaissait quelque part dans le ciel. C'était la magie de leur famille. Et elle ne s'éteindrait jamais.</p>
+
+</article>
+<article class="card sound">
+<div class="card-top"><span class="chapter">Fin</span><span class="duration">5–8 s</span></div>
+<div class="speaker"><i style="background:#b7791f"></i>SON</div>
+<div class="direction">Laisser la musique terminer</div>
+<div class="cue">♫ Trois petites notes de harpe, puis bruit des vagues.</div>
+<p>Trois petites notes de harpe, puis bruit des vagues.</p>
+
+<button class="sound-card-button" type="button" data-sound="noirmoutier">▶ Lancer l'océan</button><div class="sound-note">Le son peut tourner en fond pendant que le narrateur lit.</div>
+</article>
+<article class="card">
+<div class="card-top"><span class="chapter">Fin</span><span class="duration">≈ 5 s</span></div>
+<div class="speaker"><i style="background:#64748b"></i>NARRATEUR</div>
+<div class="direction">Très doux, presque chuchoté</div>
+<p>Et voilà… C'est ainsi que se termine la grande aventure des cinq trésors de famille. Bonne nuit, petit aventurier.</p>
+
+</article></section></div>
+</main>
+
+<script>
+(() => {
+  let ctx = null, master = null, activeNodes = [], activeTimers = [], activeSound = null;
+  const status = document.getElementById('soundStatus');
+  const volume = document.getElementById('volume');
+  const volumeValue = document.getElementById('volumeValue');
+  const buttons = [...document.querySelectorAll('[data-sound]')];
+
+  function audioReady(){
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if(!AC){ status.textContent = "Audio non pris en charge par ce navigateur."; return false; }
+    if(!ctx){
+      ctx = new AC();
+      master = ctx.createGain();
+      master.gain.value = Number(volume.value)/100;
+      master.connect(ctx.destination);
+    }
+    if(ctx.state === 'suspended') ctx.resume();
+    return true;
+  }
+  function track(node){ activeNodes.push(node); return node; }
+  function timer(fn, ms){ const t=setTimeout(fn,ms); activeTimers.push(t); return t; }
+  function gainAt(g, value, time){g.gain.setValueAtTime(Math.max(.0001,value),time);}
+  function stopAll(){
+    activeTimers.forEach(clearTimeout); activeTimers=[];
+    activeNodes.forEach(n=>{try{if(n.stop)n.stop(); if(n.disconnect)n.disconnect();}catch(e){}});
+    activeNodes=[]; activeSound=null;
+    buttons.forEach(b=>b.classList.remove('active'));
+    if(status) status.textContent="Tous les sons sont arrêtés.";
+  }
+  function osc(freq, type, start, dur, peak=.12, endFreq=null){
+    const o=track(ctx.createOscillator()), g=track(ctx.createGain());
+    o.type=type; o.frequency.setValueAtTime(freq,start);
+    if(endFreq) o.frequency.exponentialRampToValueAtTime(Math.max(1,endFreq),start+dur);
+    g.gain.setValueAtTime(.0001,start);
+    g.gain.exponentialRampToValueAtTime(peak,start+.025);
+    g.gain.exponentialRampToValueAtTime(.0001,start+dur);
+    o.connect(g);g.connect(master);o.start(start);o.stop(start+dur+.04);
+  }
+  let noiseBuffer=null;
+  function noiseLoop({filter=700,q=.7,level=.035,mod=0,kind='lowpass'}={}){
+    const n=ctx.createBufferSource();
+    if(!noiseBuffer){
+      noiseBuffer=ctx.createBuffer(1,ctx.sampleRate*3,ctx.sampleRate);
+      const d=noiseBuffer.getChannelData(0);
+      for(let i=0;i<d.length;i++) d[i]=Math.random()*2-1;
+    }
+    n.buffer=noiseBuffer;n.loop=true;
+    const f=ctx.createBiquadFilter();f.type=kind;f.frequency.value=filter;f.Q.value=q;
+    const g=ctx.createGain();g.gain.value=level;
+    n.connect(f);f.connect(g);g.connect(master);n.start();
+    track(n);track(f);track(g);
+    if(mod){
+      const lfo=track(ctx.createOscillator()), lg=track(ctx.createGain());
+      lfo.frequency.value=mod;lg.gain.value=level*.55;lfo.connect(lg);lg.connect(g.gain);lfo.start();
+    }
+  }
+  function bell(freq=660, when=ctx.currentTime, strength=.11){
+    [1,2.01,2.72].forEach((ratio,i)=>{
+      const o=track(ctx.createOscillator()),g=track(ctx.createGain());
+      o.type='sine';o.frequency.value=freq*ratio;
+      const amp=strength/(i+1.5);
+      g.gain.setValueAtTime(.0001,when);g.gain.exponentialRampToValueAtTime(amp,when+.012);
+      g.gain.exponentialRampToValueAtTime(.0001,when+1.7-i*.25);
+      o.connect(g);g.connect(master);o.start(when);o.stop(when+1.8);
+    });
+  }
+  function chirp(when=ctx.currentTime, f0=1200, f1=2100, dur=.16, level=.035){
+    osc(f0,'sine',when,dur,level,f1);
+  }
+  function birds(){
+    for(let i=0;i<9;i++) timer(()=>{const t=ctx.currentTime;chirp(t,1250+Math.random()*700,2100+Math.random()*900,.12+Math.random()*.1,.025);},i*460+Math.random()*180);
+  }
+  function harp(){
+    const notes=[523.25,659.25,783.99,1046.5,783.99,659.25,587.33,783.99];
+    notes.forEach((f,i)=>timer(()=>{const t=ctx.currentTime;osc(f,'triangle',t,.75,.075,f*.985);osc(f*2,'sine',t,.48,.018,f*1.98);},i*260));
+  }
+  function magic(){
+    const now=ctx.currentTime;
+    [880,1174.7,1568,2093].forEach((f,i)=>timer(()=>bell(f,ctx.currentTime,.075),i*180));
+    osc(420,'sine',now,.9,.025,1800);
+  }
+  function treasure(){
+    const now=ctx.currentTime;
+    [523,659,784,1047].forEach((f,i)=>timer(()=>bell(f,ctx.currentTime,.12),i*220));
+    osc(180,'sine',now,.75,.045,520);
+  }
+  function sound(id){
+    if(!audioReady()) return;
+    stopAll(); activeSound=id;
+    buttons.filter(b=>b.dataset.sound===id).forEach(b=>b.classList.add('active'));
+    const names={chartres:"Chartres : cloches et oiseaux",paris:"Paris : ambiance de ville",mountain:"Autriche : vent des montagnes",harp:"Harpe magique",marseille:"Marseille : mer et cigales",noirmoutier:"Noirmoutier : océan et mouettes",magic:"Poussière magique",treasure:"Découverte du trésor",ending:"Final : harpe et vagues"};
+    status.textContent="En cours : "+names[id]+". Appuyez sur « Tout arrêter » pour couper le son.";
+    switch(id){
+      case 'chartres':
+        noiseLoop({filter:1500,level:.008,mod:.18});
+        [0,1,2,3].forEach((x)=>timer(()=>bell([523,659,784,659][x],ctx.currentTime,.08),x*1700));
+        birds(); break;
+      case 'paris':
+        noiseLoop({filter:380,level:.025,mod:.12});
+        noiseLoop({filter:1200,level:.006,mod:.3});
+        break;
+      case 'mountain':
+        noiseLoop({filter:650,level:.04,mod:.09});
+        noiseLoop({filter:180,level:.018,mod:.05});
+        break;
+      case 'harp': harp(); break;
+      case 'marseille':
+        noiseLoop({filter:620,level:.045,mod:.22});
+        [0,1,2,3,4,5].forEach(i=>timer(()=>osc(3300,'sine',ctx.currentTime,.22,.009,3600),i*900+200));
+        break;
+      case 'noirmoutier':
+        noiseLoop({filter:780,level:.05,mod:.2});
+        noiseLoop({filter:2400,level:.008,mod:.12});
+        for(let i=0;i<5;i++) timer(()=>chirp(ctx.currentTime,700,1100,.55,.028),i*1500+250);
+        break;
+      case 'magic': magic(); break;
+      case 'treasure': treasure(); break;
+      case 'ending':
+        noiseLoop({filter:700,level:.028,mod:.17});harp();
+        [0,1,2].forEach(i=>timer(()=>bell([523,659,784][i],ctx.currentTime,.065),i*950));
+        break;
+    }
+  }
+  buttons.forEach(b=>b.addEventListener('click',()=>sound(b.dataset.sound)));
+  document.getElementById('stopSound').addEventListener('click',stopAll);
+  volume.addEventListener('input',()=>{
+    const v=Number(volume.value);volumeValue.textContent=v+" %";
+    if(master&&ctx) master.gain.setTargetAtTime(v/100,ctx.currentTime,.03);
+  });
+  document.addEventListener('visibilitychange',()=>{if(document.hidden && ctx && activeSound){ctx.suspend();}else if(!document.hidden && ctx && activeSound){ctx.resume();}});
+})();
+</script>
+
+</body></html>
