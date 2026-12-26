@@ -5,7 +5,7 @@
   "scripts": {
     "dev": "npx http-server . -p 8000 -c-1",
     "cms": "npx decap-server",
-    "build": "node scripts/build.js && node scripts/generate-html.js",
+    "build": "node scripts/build.js && node scripts/generate-html.js && node scripts/generate-pdf.js",
     "deploy": "firebase deploy --project site-lea-484923"
   },
   "keywords": [
@@ -17,7 +17,10 @@
   "author": "Léa Guéry-Odelin",
   "license": "MIT",
   "devDependencies": {
-    "yaml": "^2.3.4",
-    "firebase-tools": "^12.0.0"
+    "@fontsource/cormorant-garamond": "^5.3.1",
+    "@fontsource/montserrat": "^5.3.1",
+    "firebase-tools": "^12.0.0",
+    "pdfkit": "^0.15.2",
+    "yaml": "^2.3.4"
   }
 }

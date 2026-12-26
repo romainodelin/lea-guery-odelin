@@ -209,6 +209,32 @@ const metaHtml = `<title>${escapeHtml(content.settings.site_title)}</title>
 <meta name="description" content="${escapeHtml(content.settings.site_description)}">`;
 html = replaceBetween(html, 'meta', metaHtml);
 
+// SEO : adresse canonique, aperçu de partage, données structurées
+const SITE = 'https://lea-guery-odelin.at';
+const contactFr = content.contact.fr;
+const person = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: content.hero.fr.title,
+  jobTitle: ['Harpiste', 'Harpist', 'Harfenistin'],
+  description: content.settings.site_description,
+  url: `${SITE}/`,
+  image: `${SITE}${content.about.fr.portrait_image}`,
+  email: `mailto:${contactFr.email}`,
+  workLocation: { '@type': 'City', name: 'Wien' },
+  knowsLanguage: ['fr', 'en', 'de'],
+  sameAs: (contactFr.social_links || []).map(l => l.url)
+};
+const attr = v => escapeHtml(v).replace(/"/g, '&quot;');
+html = replaceBetween(html, 'seo', `<link rel="canonical" href="${SITE}/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="${SITE}/">
+<meta property="og:title" content="${attr(content.settings.site_title)}">
+<meta property="og:description" content="${attr(content.settings.site_description)}">
+<meta property="og:image" content="${attr(SITE + content.about.fr.portrait_image)}">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">${JSON.stringify(person).replace(/</g, '\\u003c')}</script>`);
+
 // --- Inject CMS_CONTENT for client-side language switching ---
 const cmsContentScript = `<script>window.CMS_CONTENT = ${JSON.stringify(content)};</script>`;
 html = replaceBetween(html, 'DATA', cmsContentScript);

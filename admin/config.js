@@ -67,6 +67,7 @@ const config = {
         { label: "Pied de page : lien À propos", name: 'footer_about', widget: 'string', i18n: true },
         { label: "Pied de page : lien Expériences", name: 'footer_experiences', widget: 'string', i18n: true },
         { label: "Pied de page : lien Contact", name: 'footer_contact_link', widget: 'string', i18n: true },
+        { label: "Pied de page : lien PDF", name: 'footer_pdf', widget: 'string', i18n: true },
         { label: "Pied de page : titre Contact", name: 'footer_contact_title', widget: 'string', i18n: true },
       ],
     },
