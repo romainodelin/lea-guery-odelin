@@ -180,6 +180,7 @@ ${data.whatsapp ? `<div class="contact-info-item">
     <span class="contact-label">${T('contact_social_label')}</span>
     <div class="social-links">
         ${socialLinks}
+        ${data.whatsapp ? `<a href="https://wa.me/${escapeHtml(data.whatsapp.replace(/\D/g, ''))}" class="social-link" aria-label="WhatsApp" target="_blank" rel="noopener"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 11.5a8.38 8.38 0 0 1-8.5 8.5 8.6 8.6 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8A8.5 8.5 0 0 1 12.5 3 8.38 8.38 0 0 1 21 11.5z"/></svg></a>` : ''}
     </div>
 </div>`;
 }
